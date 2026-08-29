@@ -1,16 +1,21 @@
+[← All systems](https://github.com/J0UH) · [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
+
 <p align="center">
-  <img src="assets/hero.png" alt="Decentralised exchange platform system illustration" width="100%" />
+  <img src="assets/hero.webp" alt="Two reservoirs are joined by a curved transfer channel and one central valve" width="100%" />
 </p>
 
 # Decentralised exchange platform
 
 A decentralised exchange is a chain of decisions presented as one interaction. The product has to discover assets, understand liquidity, quote a route, request approval, submit a transaction, and explain what happens next.
 
-[Discuss a similar system](mailto:ju@jomena.group?subject=Discuss%20Decentralised%20exchange%20platform) | [Book a technical call](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Decentralised%20exchange%20platform)
-
 ## The engineering problem
 
 Market state moves while the user is deciding. Network state moves while the transaction is pending. The interface has to expose enough of that reality to be trustworthy without turning every swap into a protocol lesson.
+
+
+## Foundation and adaptation
+
+The swap surface began from the [Uniswap Interface](https://github.com/Uniswap/interface) and Uniswap v2 and v3 protocol foundations, with additional product scaffolding from established open-source projects. The adaptation covers network and token configuration, the approval and transaction lifecycle, deployment, verification, and the way the product presents a moving market.
 
 ## What the system covers
 
@@ -24,17 +29,20 @@ Market state moves while the user is deciding. Network state moves while the tra
 
 ```mermaid
 flowchart TD
-    n0["Wallet"]
-    n1["Swap interface"]
-    n2["Quote and route"]
-    n3["Protocol contracts"]
-    n4["Chain state"]
-    n5["Transaction status"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
+accTitle: Decentralised exchange platform
+accDescr: Chain state produces a route shown in the interface. Approval gates submission to protocol contracts; updated chain state determines transaction status, with failed or stale outcomes returning to quoting.
+    chain["Chain and pool state"] --> quote["Quote and route"]
+    wallet["Wallet and network"] --> interface["Swap interface"]
+    quote --> interface
+    interface --> approval{"Approval required?"}
+    approval -->|Yes| approve["Token approval"]
+    approval -->|No| submit["Submit swap"]
+    approve --> submit
+    submit --> contracts["Protocol contracts"]
+    contracts --> chain
+    chain --> status{"Transaction status"]
+    status -->|Failed or stale| quote
+    status -->|Confirmed| complete["Completed swap"]
 ```
 
 ## Build notes
@@ -43,8 +51,8 @@ flowchart TD
 - Keep wallet, quote, approval, and execution states separate.
 - Adapt upstream protocols with clear attribution and licence discipline.
 
-<sub>Built under the Aryze umbrella. The underlying source and company IP remain private and owned by Aryze. Delivery involved people across engineering, product, operations, compliance, and design. Open-source foundations retain their original attribution and licences.</sub>
+<sub>Public overview only. Source code, customer data, credentials, and private operating details are not included.</sub>
 
 ## Talk through a similar problem
 
-If you are trying to build, untangle, or ship a system in this area, [send me a note](mailto:ju@jomena.group?subject=I%20need%20help%20with%20Decentralised%20exchange%20platform). If the problem needs a deeper technical conversation, [book a call by email](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Decentralised%20exchange%20platform).
+Working on something similar? [Tell me about it](mailto:ju@jomena.group?subject=Decentralised%20exchange%20platform).
