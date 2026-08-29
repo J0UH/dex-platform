@@ -23,7 +23,7 @@ Market state moves while the user is deciding. Network state moves while the tra
 ## System shape
 
 ```mermaid
-flowchart LR
+flowchart TD
     n0["Wallet"]
     n1["Swap interface"]
     n2["Quote and route"]
