@@ -1,23 +1,28 @@
-[← All systems](https://github.com/J0UH) · [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
-
-<p align="center">
-  <img src="assets/hero.webp" alt="Two reservoirs are joined by a curved transfer channel and one central valve" width="100%" />
-</p>
+[← All work](https://github.com/J0UH) · [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
 
 # Decentralised exchange platform
 
-A decentralised exchange is a chain of decisions presented as one interaction. The product has to discover assets, understand liquidity, quote a route, request approval, submit a transaction, and explain what happens next.
+The product work around a decentralised exchange, from choosing an asset to understanding the submitted transaction.
 
-## The engineering problem
+<img src="assets/hero-v2.webp" alt="Decentralised exchange platform illustrated as a crafted architectural model, with exposed sketch and structural framing" width="100%" />
 
-Market state moves while the user is deciding. Network state moves while the transaction is pending. The interface has to expose enough of that reality to be trustworthy without turning every swap into a protocol lesson.
+A swap looks like one action, but the user moves through several decisions. The product has to find assets, read liquidity, quote a route, request approval, and explain the state after submission.
 
+The underlying market keeps changing during that journey. The interface has to make those changes understandable while keeping the interaction usable.
 
-## Foundation and adaptation
+## Keeping the stages separate
+
+This work adapts the Uniswap Interface and v2/v3 protocol foundations. The adaptation covers supported networks and tokens, approval and transaction handling, deployment, and verification.
+
+A connected wallet, a valid quote, an approval, and a submitted transaction each mean something different. I keep those stages separate so the product can explain which step needs attention.
+
+Slippage, price impact, and route information help the person understand the choice they are making. A deliberate requote gives them a new decision when the inputs change. The work is in making those details fit a clear journey without hiding the moving market underneath.
+
+## Built on
 
 The swap surface began from the [Uniswap Interface](https://github.com/Uniswap/interface) and Uniswap v2 and v3 protocol foundations, with additional product scaffolding from established open-source projects. The adaptation covers network and token configuration, the approval and transaction lifecycle, deployment, verification, and the way the product presents a moving market.
 
-## What the system covers
+## What the work covers
 
 - Swap and liquidity interfaces
 - Protocol and contract integration
@@ -25,7 +30,8 @@ The swap surface began from the [Uniswap Interface](https://github.com/Uniswap/i
 - Slippage, price impact, and route presentation
 - Wallet, network, and token state
 
-## System shape
+<details>
+<summary>A closer look at the technical flow</summary>
 
 ```mermaid
 flowchart TD
@@ -45,14 +51,14 @@ accDescr: Chain state produces a route shown in the interface. Approval gates su
     status -->|Confirmed| complete["Completed swap"]
 ```
 
-## Build notes
+</details>
 
-- Requote deliberately when market inputs change.
-- Keep wallet, quote, approval, and execution states separate.
-- Adapt upstream protocols with clear attribution and licence discipline.
+## Related work
 
-<sub>Public overview only. Source code, customer data, credentials, and private operating details are not included.</sub>
+- [Smart order routing](https://github.com/J0UH/smart-order-routing)
+- [Market data and indexing](https://github.com/J0UH/market-data-indexing)
+- [Wallet and integration SDK](https://github.com/J0UH/wallet-integration-sdk)
 
-## Talk through a similar problem
+Working on a similar problem? [Tell me what you are building](mailto:ju@jomena.group?subject=Decentralised%20exchange%20platform).
 
-Working on something similar? [Tell me about it](mailto:ju@jomena.group?subject=Decentralised%20exchange%20platform).
+*This is a public account of the work. Source code and private operating details are not included in this repository.*
